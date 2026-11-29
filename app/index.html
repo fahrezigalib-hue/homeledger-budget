@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLedger — the household budget, kept together</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">HL</div>
+    <div>
+      <div class="brandname">HomeLedger</div>
+      <div class="brandsub">The household budget, kept together</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#overview" class="navlink active">Overview</a>
+    <a href="#plan" class="navlink">Budget plan</a>
+    <a href="#activity" class="navlink">Activity</a>
+    <a href="#goals" class="navlink">Goals</a>
+  </nav>
+</header>
+
+<main>
+  <section id="overview" class="section">
+    <h1 id="headline">November, nearly kept.</h1>
+    <p class="lede" id="lede"></p>
+    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <h2>Spending by category</h2>
+      <canvas id="chart" width="1040" height="430"></canvas>
+      <p class="note" id="chartnote"></p>
+    </div>
+    <div class="panel">
+      <h2>Coming up — December bills</h2>
+      <ul class="bills" id="bills"></ul>
+    </div>
+  </section>
+
+  <section id="plan" class="section">
+    <h1>The November plan</h1>
+    <p class="lede">Every category has a limit set at the start of the month. The bar shows how much of it is gone; red means the limit is already passed, with the month not over.</p>
+    <div class="panel">
+      <table class="budget">
+        <thead>
+          <tr><th>Category</th><th>Budgeted</th><th>Spent</th><th>Left</th><th class="barcol">Of the limit</th></tr>
+        </thead>
+        <tbody id="budgetrows"></tbody>
+        <tfoot id="budgetfoot"></tfoot>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>The 50/30/20 check</h2>
+      <p class="note">A common guide: about 50% of take-home pay for needs, 30% for wants, 20% saved. Here is this household's plan against it — rent in a city makes "needs" run heavy, which the guide does not know.</p>
+      <div id="rule"></div>
+    </div>
+  </section>
+
+  <section id="activity" class="section">
+    <h1>Recent activity</h1>
+    <p class="lede">What actually left the account. Add an expense and every total, bar and chart on the site updates with it.</p>
+    <div class="panel">
+      <h2>Add an expense</h2>
+      <form id="addform" class="addform">
+        <label>What for
+          <input id="f-name" type="text" placeholder="e.g. FreshMart — top-up shop" required>
+        </label>
+        <label>Category
+          <select id="f-cat"></select>
+        </label>
+        <label>Amount ($)
+          <input id="f-amt" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </label>
+        <button type="submit">Add expense</button>
+      </form>
+      <p class="note" id="addnote">Try it: the entry lands at the top of the list below, dated today (Nov 29).</p>
+    </div>
+    <div class="panel">
+      <ul class="activity" id="activitylist"></ul>
+    </div>
+  </section>
+
+  <section id="goals" class="section">
+    <h1>Savings goals</h1>
+    <p class="lede" id="goalslede"></p>
+    <div class="goalgrid" id="goalgrid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>HomeLedger keeps one household's month in one place: what came in, what went out, what is left, and what it is for. Figures are the Miller household's November 2026, held in the site's own data file — nothing is fetched, tracked or sent anywhere.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
